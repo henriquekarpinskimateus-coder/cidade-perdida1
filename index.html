@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agro é Forte - Futuro Sustentável</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+
+  <!-- Botão de tema -->
+  <div class="theme-toggle">
+    <button id="toggleTheme">🌙  / ☀️ </button>
+  </div>
+
+  <!-- TELAS -->
+  <div class="screen active">
+    <div class="content">
+      <h1>Agro é Forte</h1>
+      <p>Equilíbrio entre produção e meio ambiente: descubra como práticas sustentáveis podem transformar o agro.</p>
+      <button class="next-btn">Próximo</button>
+    </div>
+  </div>
+
+  <div class="screen">
+    <div class="content">
+      <h2>Simulador Sustentável</h2>
+      <p>Calcule recursos necessários para sua área de cultivo.</p>
+
+      <label for="area">Área (hectares)</label>
+      <input type="number" id="area" placeholder="Ex: 10">
+
+      <label for="cultivo">Tipo de cultivo</label>
+      <select id="cultivo">
+        <option value="soja">Soja</option>
+        <option value="milho">Milho</option>
+        <option value="algodao">Algodão</option>
+      </select>
+
+      <label for="tecnica">Técnica de cultivo</label>
+      <select id="tecnica">
+        <option value="irrigacao">Irrigação</option>
+        <option value="fertilizante">Fertilizante</option>
+        <option value="rotacao">Rotação de culturas</option>
+      </select>
+
+      <button id="calcular">Calcular</button>
+
+      <div class="results">
+        <h3>Resultados:</h3>
+        <p>Árvores plantadas: <span id="resArvores"></span></p>
+        <p>Água necessária (L): <span id="resAgua"></span></p>
+        <p>Energia consumida (kWh): <span id="resEnergia"></span></p>
+      </div>
+
+      <canvas id="grafico" width="600" height="300"></canvas>
+
+      <button class="next-btn">Próximo</button>
+    </div>
+  </div>
+
+  <div class="screen">
+    <div class="content">
+      <h2>Dicas Sustentáveis</h2>
+      <div class="cards" id="cardsContainer">
+        <!-- Cards serão gerados dinamicamente -->
+      </div>
+      <button class="next-btn">Próximo</button>
+    </div>
+  </div>
+
+  <div class="screen">
+    <div class="content">
+      <h2>Contato</h2>
+      <form id="contactForm">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" rows="4" required></textarea>
+
+        <button type="submit">Enviar</button>
+      </form>
+      <p id="formMessage" style="display:none;">Mensagem enviada com sucesso!</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
