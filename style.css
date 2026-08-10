@@ -1,0 +1,212 @@
+/* ====================== VARIÁVEIS DE TEMA ====================== */
+:root {
+    --bg-color: #FAF9F6;
+    --text-color: #333;
+    --secondary-text: #555;
+    --highlight-color: #88CA6E;
+    --highlight-dark: #294B1C;
+    --card-bg: #FAF9F6;
+    --card-border: #88CA6E;
+    --button-bg: #88CA6E;
+    --button-hover: #337519;
+    --shadow: rgba(0,0,0,0.1);
+}
+
+[data-theme="dark"] {
+    --bg-color: #1C1C1C;
+    --text-color: #EEE;
+    --secondary-text: #CCC;
+    --highlight-color: #88CA6E;
+    --highlight-dark: #C2F5AE;
+    --card-bg: #2C2C2C;
+    --card-border: #88CA6E;
+    --button-bg: #337519;
+    --button-hover: #88CA6E;
+    --shadow: rgba(0,0,0,0.4);
+}
+
+/* ====================== ESTILO GERAL ====================== */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 1000;
+}
+
+.screen {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.screen.active {
+    display: flex;
+    opacity: 1;
+}
+
+.content {
+    max-width: 700px;
+    width: 90%;
+    text-align: center;
+    background: var(--card-bg);
+    padding: 50px 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px var(--shadow);
+    border: 2px solid var(--highlight-color);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.content:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px var(--shadow);
+}
+
+/* ====================== TÍTULOS ====================== */
+h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--highlight-dark);
+    margin-bottom: 15px;
+}
+
+/* ====================== PARÁGRAFOS ====================== */
+p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: var(--secondary-text);
+    margin-bottom: 15px;
+}
+
+/* ====================== BOTÕES ====================== */
+button {
+    padding: 12px 25px;
+    margin-top: 20px;
+    border: none;
+    background: var(--button-bg);
+    color: #fff;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px var(--shadow);
+}
+
+button:hover {
+    background: var(--button-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px var(--shadow);
+}
+
+/* ====================== SIMULADOR ====================== */
+.results {
+    display: none;
+    margin-top: 20px;
+    font-weight: bold;
+    color: var(--highlight-dark);
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-family: 'Roboto', sans-serif;
+    transition: all 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--highlight-color);
+    outline: none;
+}
+
+/* ====================== CANVAS ====================== */
+canvas {
+    margin-top: 20px;
+    background: var(--bg-color);
+    border-radius: 15px;
+    box-shadow: 0 8px 20px var(--shadow);
+}
+
+/* ====================== FORMULÁRIO ====================== */
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+#formMessage {
+    margin-top: 10px;
+    font-weight: bold;
+    color: var(--highlight-dark);
+}
+
+/* ====================== CARDS FLIP ====================== */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.card {
+    width: 220px;
+    height: 250px;
+    perspective: 1000px;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.4,0,0.2,1);
+    transform-style: preserve-3d;
+}
+
+.card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    box-shadow: 0 6px 18px var(--shadow);
+    padding: 10px;
+    text-align: center;
+}
+
+.card-front img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    font-size: 0.95em;
+    color: var(--text-color);
+}
